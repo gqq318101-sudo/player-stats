@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAYER STATS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0e14;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#121722;border-bottom:1px solid #333}
+.logo{color:#e9bd55;font-size:25px;font-weight:bold}
+header p{color:#aaa;font-size:13px}
+main{padding:18px;max-width:650px;margin:auto}
+h2{color:#e9bd55}
+.search{display:flex;gap:8px;margin:20px 0}
+input{flex:1;min-width:0;padding:14px;border-radius:9px;border:1px solid #444;background:#171e2a;color:white;font-size:15px}
+button{background:#d9ad48;color:#111;border:0;border-radius:9px;padding:12px;font-weight:bold}
+.card{background:#171e2a;padding:18px;border-radius:13px;margin:14px 0;border:1px solid #303949}
+.muted{color:#aaa;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#222c3a;padding:13px;border-radius:9px}
+.stat strong{display:block;color:#e9bd55;font-size:23px;margin-top:8px}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{flex:1}
+.secondary{background:#263142;color:white}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚽ PLAYER STATS</div>
+<p>موسوعة إحصائيات لاعبي كرة القدم</p>
+</header>
+<main>
+<h2>ابحث عن لاعب</h2>
+<div class="search">
+<input id="player" placeholder="اكتب اسم اللاعب...">
+<button onclick="searchPlayer()">بحث</button>
+</div>
+<div class="card">
+<h2>إحصائيات اللاعبين</h2>
+<p class="muted">ابحث عن لاعب للوصول إلى إحصائياته ومشواره الكروي.</p>
+</div>
+<div id="result"></div>
+<footer>PLAYER STATS © 2026</footer>
+</main>
+<script>
+function searchPlayer(){
+const name=document.getElementById('player').value.trim();
+const result=document.getElementById('result');
+if(!name){result.innerHTML='<p>المرجو كتابة اسم اللاعب أولاً.</p>';return;}
+result.innerHTML=`
+<div class="card">
+<h2>${name}</h2>
+<p class="muted">سيتم عرض بيانات اللاعب من قاعدة الإحصائيات بعد ربط API.</p>
+<div class="tabs">
+<button onclick="showType('season')">الموسم الحالي</button>
+<button class="secondary" onclick="showType('career')">المسيرة كاملة</button>
+</div>
+<div id="stats">
+<p class="muted">بانتظار ربط مصدر البيانات الحقيقي.</p>
+</div>
+</div>`;
+}
+function showType(type){
+document.getElementById('stats').innerHTML=
+'<p class="muted">'+(type==='season'?'إحصائيات الموسم الحالي':'إحصائيات المسيرة الاحترافية')+' — ستظهر بعد ربط قاعدة البيانات.</p>';
+}
+</script>
+</body>
+</html>
